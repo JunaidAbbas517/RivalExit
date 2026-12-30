@@ -2,7 +2,7 @@
 
 Code and results for the paper
 
-> **Which class can still win? Provably exact early exit of tree ensembles for Industrial IoT intrusion detection**
+> **RivalExit: Provably Exact Early Exit for Tree Ensembles via Adaptive Class Scheduling and Region-Conditioned Bounds**
 > Syed Ijlal Hussain and Junaid Abbas (submitted)
 
 RivalExit makes trained tree ensembles faster without changing their answers. It turns a
