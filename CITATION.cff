@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "RivalExit"
+type: software
+license: MIT
+authors:
+  - family-names: Hussain
+    given-names: Syed Ijlal
+  - family-names: Abbas
+    given-names: Junaid
+preferred-citation:
+  type: article
+  title: "Which class can still win? Provably exact early exit of tree ensembles for Industrial IoT intrusion detection"
+  authors:
+    - family-names: Hussain
+      given-names: Syed Ijlal
+    - family-names: Abbas
+      given-names: Junaid
+  status: submitted

@@ -1,0 +1,476 @@
+{
+  "datasets": {
+    "TON_IoT": {"label": "type", "benign": "normal", "features": ["duration", "src_bytes", "dst_bytes", "missed_bytes", "src_pkts", "dst_pkts", "src_ip_bytes", "dst_ip_bytes", "http_request_body_len", "http_response_body_len"], "classes": ["backdoor", "ddos", "dos", "injection", "mitm", "normal", "password", "ransomware", "scanning", "xss"]},
+    "X_IIoTID": {"label": "class1", "benign": "Normal", "features": ["Duration", "Scr_bytes", "Des_bytes", "missed_bytes", "Scr_pkts", "Des_pkts", "Scr_ip_bytes", "Des_ip_bytes", "total_bytes", "total_packet", "paket_rate", "byte_rate", "Scr_packts_ratio", "Des_pkts_ratio", "Scr_bytes_ratio", "Des_bytes_ratio"], "classes": ["BruteForce", "C&C", "Dictionary", "Discovering_resources", "Exfiltration", "Fake_notification", "False_data_injection", "Generic_scanning", "MQTT_cloud_broker_subscription", "MitM", "Modbus_register_reading", "Normal", "RDOS", "Reverse_shell", "Scanning_vulnerability", "TCP Relay", "crypto-ransomware", "fuzzing", "insider_malcious"]},
+    "Edge_IIoTset": {"label": "Attack_type", "benign": "Normal", "features": ["arp.hw.size", "arp.opcode", "icmp.seq_le", "http.content_length", "http.response", "tcp.connection.fin", "tcp.connection.rst", "tcp.connection.syn", "tcp.connection.synack", "tcp.flags", "tcp.flags.ack", "tcp.len", "udp.time_delta", "dns.qry.name.len", "dns.qry.qu", "dns.qry.type", "dns.retransmission", "dns.retransmit_request", "dns.retransmit_request_in", "mqtt.conflag.cleansess", "mqtt.conflags", "mqtt.hdrflags", "mqtt.len", "mqtt.msgtype", "mqtt.proto_len", "mqtt.topic_len", "mqtt.ver", "mbtcp.len"], "classes": ["Backdoor", "DDoS_HTTP", "DDoS_ICMP", "DDoS_TCP", "DDoS_UDP", "Fingerprinting", "MITM", "Normal", "Password", "Port_Scanning", "Ransomware", "SQL_injection", "Uploading", "Vulnerability_scanner", "XSS"]},
+    "CICIoT2023": {"label": "label", "benign": "BenignTraffic", "features": ["flow_duration", "Header_Length", "Duration", "Rate", "Srate", "Drate", "fin_flag_number", "syn_flag_number", "rst_flag_number", "psh_flag_number", "ack_flag_number", "ece_flag_number", "cwr_flag_number", "ack_count", "syn_count", "fin_count", "urg_count", "rst_count", "HTTP", "HTTPS", "DNS", "Telnet", "SMTP", "SSH", "IRC", "TCP", "UDP", "DHCP", "ARP", "ICMP", "IPv", "LLC", "Tot sum", "Min", "Max", "AVG", "Std", "Tot size", "IAT", "Number", "Magnitue", "Radius", "Covariance", "Variance", "Weight"], "classes": ["Backdoor_Malware", "BenignTraffic", "BrowserHijacking", "CommandInjection", "DDoS-ACK_Fragmentation", "DDoS-HTTP_Flood", "DDoS-ICMP_Flood", "DDoS-ICMP_Fragmentation", "DDoS-PSHACK_Flood", "DDoS-RSTFINFlood", "DDoS-SYN_Flood", "DDoS-SlowLoris", "DDoS-SynonymousIP_Flood", "DDoS-TCP_Flood", "DDoS-UDP_Flood", "DDoS-UDP_Fragmentation", "DNS_Spoofing", "DictionaryBruteForce", "DoS-HTTP_Flood", "DoS-SYN_Flood", "DoS-TCP_Flood", "DoS-UDP_Flood", "MITM-ArpSpoofing", "Mirai-greeth_flood", "Mirai-greip_flood", "Mirai-udpplain", "Recon-HostDiscovery", "Recon-OSScan", "Recon-PingSweep", "Recon-PortScan", "SqlInjection", "Uploading_Attack", "VulnerabilityScan", "XSS"]}
+  },
+  "models": {
+    "TON_IoT": {
+      "lightgbm": {"n_estimators": 300, "num_leaves": 15, "learning_rate": 0.08, "subsample": 0.8, "colsample_bytree": 0.75, "reg_lambda": 2.0, "min_child_samples": 5, "class_weight_power": 0.65, "jitter_sigma": 0.0},
+      "xgboost": {"n_estimators": 120, "max_depth": 7, "learning_rate": 0.08, "subsample": 0.9, "colsample_bytree": 0.75, "reg_lambda": 0.5, "min_child_weight": 2.0, "class_weight_power": 0.35, "jitter_sigma": 0.0},
+      "small_lightgbm": {
+        "n_estimators": {
+          "binary": {"2026": 101, "2027": 101, "2028": 101, "2029": 101, "2030": 101},
+          "multiclass": {"2026": 85, "2027": 85, "2028": 85, "2029": 85, "2030": 85}
+        },
+        "num_leaves": 31,
+        "learning_rate": 0.05,
+        "subsample": 0.75,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 0.5,
+        "min_child_samples": 20,
+        "class_weight_power": 0.35,
+        "jitter_sigma": 0.0
+      },
+      "small_xgboost": {
+        "n_estimators": {
+          "binary": {"2026": 70, "2027": 67, "2028": 75, "2029": 79, "2030": 74},
+          "multiclass": {"2026": 57, "2027": 55, "2028": 56, "2029": 58, "2030": 60}
+        },
+        "max_depth": 6,
+        "learning_rate": 0.12,
+        "subsample": 0.75,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 0.5,
+        "min_child_weight": 0.5,
+        "class_weight_power": 0.25,
+        "jitter_sigma": 0.0
+      },
+      "random_forest": {"n_estimators": 200, "max_depth": 24, "min_samples_leaf": 4, "max_features": "log2", "class_weight_power": 0.35, "jitter_sigma": 0.05}
+    },
+    "X_IIoTID": {
+      "lightgbm": {"n_estimators": 250, "num_leaves": 15, "learning_rate": 0.05, "subsample": 0.9, "colsample_bytree": 0.6, "reg_lambda": 0.1, "min_child_samples": 20, "class_weight_power": 0.0, "jitter_sigma": 0.08},
+      "xgboost": {"n_estimators": 250, "max_depth": 9, "learning_rate": 0.08, "subsample": 0.9, "colsample_bytree": 0.75, "reg_lambda": 0.1, "min_child_weight": 5.0, "class_weight_power": 0.0, "jitter_sigma": 0.05},
+      "small_lightgbm": {
+        "n_estimators": {
+          "binary": {"2026": 66, "2027": 66, "2028": 66, "2029": 66, "2030": 66},
+          "multiclass": {"2026": 56, "2027": 56, "2028": 56, "2029": 56, "2030": 56}
+        },
+        "num_leaves": 24,
+        "learning_rate": 0.18,
+        "subsample": 1.0,
+        "colsample_bytree": 0.65,
+        "reg_lambda": 2.0,
+        "min_child_samples": 20,
+        "class_weight_power": 0.0,
+        "jitter_sigma": 0.05
+      },
+      "small_xgboost": {
+        "n_estimators": {
+          "binary": {"2026": 187, "2027": 187, "2028": 187, "2029": 187, "2030": 187},
+          "multiclass": {"2026": 159, "2027": 159, "2028": 159, "2029": 159, "2030": 159}
+        },
+        "max_depth": 3,
+        "learning_rate": 0.18,
+        "subsample": 1.0,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "min_child_weight": 2.0,
+        "class_weight_power": 0.0,
+        "jitter_sigma": 0.0
+      },
+      "random_forest": {"n_estimators": 160, "max_depth": 18, "min_samples_leaf": 2, "max_features": 0.6, "class_weight_power": 0.0, "jitter_sigma": 0.0}
+    },
+    "Edge_IIoTset": {
+      "lightgbm": {"n_estimators": 80, "num_leaves": 48, "learning_rate": 0.03, "subsample": 0.7, "colsample_bytree": 0.6, "reg_lambda": 1.0, "min_child_samples": 20, "class_weight_power": 0.5, "jitter_sigma": 0.08},
+      "xgboost": {"n_estimators": 250, "max_depth": 5, "learning_rate": 0.03, "subsample": 0.7, "colsample_bytree": 0.6, "reg_lambda": 2.0, "min_child_weight": 2.0, "class_weight_power": 0.35, "jitter_sigma": 0.0},
+      "small_lightgbm": {
+        "n_estimators": {
+          "binary": {"2026": 277, "2027": 277, "2028": 277, "2029": 277, "2030": 277},
+          "multiclass": {"2026": 213, "2027": 213, "2028": 213, "2029": 213, "2030": 213}
+        },
+        "num_leaves": 8,
+        "learning_rate": 0.08,
+        "subsample": 0.75,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "min_child_samples": 10,
+        "class_weight_power": 0.35,
+        "jitter_sigma": 0.05
+      },
+      "small_xgboost": {
+        "n_estimators": {
+          "binary": {"2026": 42, "2027": 41, "2028": 38, "2029": 38, "2030": 39},
+          "multiclass": {"2026": 31, "2027": 27, "2028": 25, "2029": 25, "2030": 30}
+        },
+        "max_depth": 7,
+        "learning_rate": 0.05,
+        "subsample": 0.85,
+        "colsample_bytree": 0.65,
+        "reg_lambda": 0.2,
+        "min_child_weight": 0.5,
+        "class_weight_power": 0.65,
+        "jitter_sigma": 0.05
+      },
+      "random_forest": {"n_estimators": 120, "max_depth": 12, "min_samples_leaf": 1, "max_features": 0.6, "class_weight_power": 0.35, "jitter_sigma": 0.12}
+    },
+    "CICIoT2023": {
+      "lightgbm": {"n_estimators": 250, "num_leaves": 31, "learning_rate": 0.08, "subsample": 0.8, "colsample_bytree": 0.75, "reg_lambda": 0.5, "min_child_samples": 10, "class_weight_power": 0.5, "jitter_sigma": 0.0},
+      "xgboost": {"n_estimators": 200, "max_depth": 6, "learning_rate": 0.08, "subsample": 1.0, "colsample_bytree": 0.75, "reg_lambda": 2.0, "min_child_weight": 2.0, "class_weight_power": 0.65, "jitter_sigma": 0.0},
+      "small_lightgbm": {
+        "n_estimators": {
+          "binary": {"2026": 347, "2027": 347, "2028": 347, "2029": 347, "2030": 347},
+          "multiclass": {"2026": 384, "2027": 384, "2028": 384, "2029": 384, "2030": 384}
+        },
+        "num_leaves": 8,
+        "learning_rate": 0.25,
+        "subsample": 0.75,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 2.0,
+        "min_child_samples": 3,
+        "class_weight_power": 0.25,
+        "jitter_sigma": 0.0
+      },
+      "small_xgboost": {
+        "n_estimators": {
+          "binary": {"2026": 347, "2027": 347, "2028": 347, "2029": 347, "2030": 347},
+          "multiclass": {"2026": 384, "2027": 384, "2028": 384, "2029": 384, "2030": 384}
+        },
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 5.0,
+        "min_child_weight": 0.5,
+        "class_weight_power": 0.65,
+        "jitter_sigma": 0.0
+      },
+      "random_forest": {"n_estimators": 250, "max_depth": 24, "min_samples_leaf": 1, "max_features": 0.8, "class_weight_power": 0.0, "jitter_sigma": 0.0}
+    }
+  },
+  "engines": {
+    "multiclass": {
+      "TON_IoT": {
+        "lightgbm": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 16},
+          "test_every_block": {"num_regions": 1, "block_size": 32},
+          "highest_upper_bound": {"num_regions": 1, "block_size": 32},
+          "shared_bound": {"num_regions": 1, "block_size": 32},
+          "rivalexit": {"num_regions": 32, "block_size": 32},
+          "joint_exit": {"num_regions": 1, "block_size": 128},
+          "explicit_elimination": {"num_regions": 32, "block_size": 32},
+          "leader_first": {"num_regions": 32, "block_size": 32},
+          "round_robin": {"num_regions": 32, "block_size": 16}
+        },
+        "xgboost": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 16},
+          "test_every_block": {"num_regions": 1, "block_size": 16},
+          "highest_upper_bound": {"num_regions": 1, "block_size": 16},
+          "shared_bound": {"num_regions": 1, "block_size": 16},
+          "rivalexit": {"num_regions": 32, "block_size": 16},
+          "joint_exit": {"num_regions": 1, "block_size": 64},
+          "explicit_elimination": {"num_regions": 32, "block_size": 16},
+          "leader_first": {"num_regions": 32, "block_size": 16},
+          "round_robin": {"num_regions": 32, "block_size": 32}
+        },
+        "small_lightgbm": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 16},
+          "test_every_block": {"num_regions": 1, "block_size": 16},
+          "highest_upper_bound": {"num_regions": 1, "block_size": 16},
+          "shared_bound": {"num_regions": 1, "block_size": 32},
+          "rivalexit": {"num_regions": 32, "block_size": 16},
+          "joint_exit": {"num_regions": 1, "block_size": 128},
+          "explicit_elimination": {"num_regions": 32, "block_size": 16},
+          "leader_first": {"num_regions": 32, "block_size": 16},
+          "round_robin": {"num_regions": 32, "block_size": 16}
+        },
+        "small_xgboost": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 8},
+          "test_every_block": {"num_regions": 1, "block_size": 16},
+          "highest_upper_bound": {"num_regions": 1, "block_size": 16},
+          "shared_bound": {"num_regions": 1, "block_size": 16},
+          "rivalexit": {"num_regions": 32, "block_size": 16},
+          "joint_exit": {"num_regions": 1, "block_size": 128},
+          "explicit_elimination": {"num_regions": 32, "block_size": 16},
+          "leader_first": {"num_regions": 32, "block_size": 16},
+          "round_robin": {"num_regions": 32, "block_size": 32}
+        },
+        "random_forest": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 8},
+          "shared_bound": {"num_regions": 1, "block_size": 8},
+          "rivalexit": {"num_regions": 1, "block_size": 4}
+        }
+      },
+      "X_IIoTID": {
+        "lightgbm": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 32},
+          "test_every_block": {"num_regions": 1, "block_size": 32},
+          "highest_upper_bound": {"num_regions": 1, "block_size": 32},
+          "shared_bound": {"num_regions": 1, "block_size": 32},
+          "rivalexit": {"num_regions": 32, "block_size": 32},
+          "joint_exit": {"num_regions": 1, "block_size": 128},
+          "explicit_elimination": {"num_regions": 32, "block_size": 32},
+          "leader_first": {"num_regions": 32, "block_size": 16},
+          "round_robin": {"num_regions": 32, "block_size": 16}
+        },
+        "xgboost": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 32},
+          "test_every_block": {"num_regions": 1, "block_size": 32},
+          "highest_upper_bound": {"num_regions": 1, "block_size": 16},
+          "shared_bound": {"num_regions": 1, "block_size": 32},
+          "rivalexit": {"num_regions": 8, "block_size": 16},
+          "joint_exit": {"num_regions": 1, "block_size": 128},
+          "explicit_elimination": {"num_regions": 8, "block_size": 16},
+          "leader_first": {"num_regions": 8, "block_size": 16},
+          "round_robin": {"num_regions": 8, "block_size": 32}
+        },
+        "small_lightgbm": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 8},
+          "test_every_block": {"num_regions": 1, "block_size": 32},
+          "highest_upper_bound": {"num_regions": 1, "block_size": 8},
+          "shared_bound": {"num_regions": 1, "block_size": 16},
+          "rivalexit": {"num_regions": 32, "block_size": 8},
+          "joint_exit": {"num_regions": 1, "block_size": 128},
+          "explicit_elimination": {"num_regions": 32, "block_size": 16},
+          "leader_first": {"num_regions": 32, "block_size": 8},
+          "round_robin": {"num_regions": 32, "block_size": 16}
+        },
+        "small_xgboost": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 32},
+          "test_every_block": {"num_regions": 1, "block_size": 32},
+          "highest_upper_bound": {"num_regions": 1, "block_size": 32},
+          "shared_bound": {"num_regions": 1, "block_size": 32},
+          "rivalexit": {"num_regions": 32, "block_size": 32},
+          "joint_exit": {"num_regions": 1, "block_size": 256},
+          "explicit_elimination": {"num_regions": 32, "block_size": 32},
+          "leader_first": {"num_regions": 32, "block_size": 16},
+          "round_robin": {"num_regions": 32, "block_size": 32}
+        },
+        "random_forest": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 8},
+          "shared_bound": {"num_regions": 1, "block_size": 16},
+          "rivalexit": {"num_regions": 1, "block_size": 8}
+        }
+      },
+      "Edge_IIoTset": {
+        "lightgbm": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 4},
+          "test_every_block": {"num_regions": 1, "block_size": 32},
+          "highest_upper_bound": {"num_regions": 1, "block_size": 8},
+          "shared_bound": {"num_regions": 1, "block_size": 8},
+          "rivalexit": {"num_regions": 32, "block_size": 8},
+          "joint_exit": {"num_regions": 1, "block_size": 128},
+          "explicit_elimination": {"num_regions": 32, "block_size": 16},
+          "leader_first": {"num_regions": 32, "block_size": 8},
+          "round_robin": {"num_regions": 32, "block_size": 16}
+        },
+        "xgboost": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 16},
+          "test_every_block": {"num_regions": 1, "block_size": 32},
+          "highest_upper_bound": {"num_regions": 1, "block_size": 32},
+          "shared_bound": {"num_regions": 1, "block_size": 32},
+          "rivalexit": {"num_regions": 32, "block_size": 16},
+          "joint_exit": {"num_regions": 1, "block_size": 256},
+          "explicit_elimination": {"num_regions": 32, "block_size": 32},
+          "leader_first": {"num_regions": 32, "block_size": 16},
+          "round_robin": {"num_regions": 32, "block_size": 32}
+        },
+        "small_lightgbm": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 32},
+          "test_every_block": {"num_regions": 1, "block_size": 32},
+          "highest_upper_bound": {"num_regions": 1, "block_size": 32},
+          "shared_bound": {"num_regions": 1, "block_size": 32},
+          "rivalexit": {"num_regions": 8, "block_size": 32},
+          "joint_exit": {"num_regions": 1, "block_size": 256},
+          "explicit_elimination": {"num_regions": 8, "block_size": 32},
+          "leader_first": {"num_regions": 8, "block_size": 32},
+          "round_robin": {"num_regions": 8, "block_size": 32}
+        },
+        "small_xgboost": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 32},
+          "test_every_block": {"num_regions": 1, "block_size": 8},
+          "highest_upper_bound": {"num_regions": 1, "block_size": 8},
+          "shared_bound": {"num_regions": 1, "block_size": 32},
+          "rivalexit": {"num_regions": 16, "block_size": 8},
+          "joint_exit": {"num_regions": 1, "block_size": 64},
+          "explicit_elimination": {"num_regions": 16, "block_size": 8},
+          "leader_first": {"num_regions": 16, "block_size": 4},
+          "round_robin": {"num_regions": 16, "block_size": 8}
+        },
+        "random_forest": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 16},
+          "shared_bound": {"num_regions": 1, "block_size": 16},
+          "rivalexit": {"num_regions": 16, "block_size": 8}
+        }
+      },
+      "CICIoT2023": {
+        "lightgbm": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 16},
+          "test_every_block": {"num_regions": 1, "block_size": 16},
+          "highest_upper_bound": {"num_regions": 1, "block_size": 16},
+          "shared_bound": {"num_regions": 1, "block_size": 32},
+          "rivalexit": {"num_regions": 32, "block_size": 16},
+          "joint_exit": {"num_regions": 1, "block_size": 512},
+          "explicit_elimination": {"num_regions": 32, "block_size": 16},
+          "leader_first": {"num_regions": 32, "block_size": 16},
+          "round_robin": {"num_regions": 32, "block_size": 32}
+        },
+        "xgboost": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 16},
+          "test_every_block": {"num_regions": 1, "block_size": 32},
+          "highest_upper_bound": {"num_regions": 1, "block_size": 32},
+          "shared_bound": {"num_regions": 1, "block_size": 32},
+          "rivalexit": {"num_regions": 32, "block_size": 32},
+          "joint_exit": {"num_regions": 1, "block_size": 256},
+          "explicit_elimination": {"num_regions": 32, "block_size": 16},
+          "leader_first": {"num_regions": 32, "block_size": 16},
+          "round_robin": {"num_regions": 32, "block_size": 32}
+        },
+        "small_lightgbm": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 32},
+          "test_every_block": {"num_regions": 1, "block_size": 16},
+          "highest_upper_bound": {"num_regions": 1, "block_size": 16},
+          "shared_bound": {"num_regions": 1, "block_size": 16},
+          "rivalexit": {"num_regions": 32, "block_size": 16},
+          "joint_exit": {"num_regions": 1, "block_size": 128},
+          "explicit_elimination": {"num_regions": 32, "block_size": 16},
+          "leader_first": {"num_regions": 32, "block_size": 16},
+          "round_robin": {"num_regions": 32, "block_size": 16}
+        },
+        "small_xgboost": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 32},
+          "test_every_block": {"num_regions": 1, "block_size": 32},
+          "highest_upper_bound": {"num_regions": 1, "block_size": 32},
+          "shared_bound": {"num_regions": 1, "block_size": 16},
+          "rivalexit": {"num_regions": 8, "block_size": 32},
+          "joint_exit": {"num_regions": 1, "block_size": 256},
+          "explicit_elimination": {"num_regions": 8, "block_size": 16},
+          "leader_first": {"num_regions": 8, "block_size": 32},
+          "round_robin": {"num_regions": 8, "block_size": 32}
+        },
+        "random_forest": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 32},
+          "shared_bound": {"num_regions": 1, "block_size": 8},
+          "rivalexit": {"num_regions": 1, "block_size": 8}
+        }
+      }
+    },
+    "binary": {
+      "TON_IoT": {
+        "lightgbm": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 16},
+          "shared_bound": {"num_regions": 1, "block_size": 8},
+          "rivalexit": {"num_regions": 16, "block_size": 8},
+          "joint_exit": {"num_regions": 1, "block_size": 16}
+        },
+        "xgboost": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 16},
+          "shared_bound": {"num_regions": 1, "block_size": 16},
+          "rivalexit": {"num_regions": 32, "block_size": 8},
+          "joint_exit": {"num_regions": 1, "block_size": 8}
+        },
+        "small_lightgbm": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 16},
+          "shared_bound": {"num_regions": 1, "block_size": 16},
+          "rivalexit": {"num_regions": 32, "block_size": 8},
+          "joint_exit": {"num_regions": 1, "block_size": 16}
+        },
+        "small_xgboost": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 16},
+          "shared_bound": {"num_regions": 1, "block_size": 8},
+          "rivalexit": {"num_regions": 32, "block_size": 8},
+          "joint_exit": {"num_regions": 1, "block_size": 16}
+        },
+        "random_forest": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 1},
+          "shared_bound": {"num_regions": 1, "block_size": 1},
+          "rivalexit": {"num_regions": 1, "block_size": 16}
+        }
+      },
+      "X_IIoTID": {
+        "lightgbm": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 16},
+          "shared_bound": {"num_regions": 1, "block_size": 32},
+          "rivalexit": {"num_regions": 32, "block_size": 16},
+          "joint_exit": {"num_regions": 1, "block_size": 32}
+        },
+        "xgboost": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 32},
+          "shared_bound": {"num_regions": 1, "block_size": 8},
+          "rivalexit": {"num_regions": 16, "block_size": 16},
+          "joint_exit": {"num_regions": 1, "block_size": 16}
+        },
+        "small_lightgbm": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 8},
+          "shared_bound": {"num_regions": 1, "block_size": 8},
+          "rivalexit": {"num_regions": 1, "block_size": 8},
+          "joint_exit": {"num_regions": 1, "block_size": 8}
+        },
+        "small_xgboost": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 16},
+          "shared_bound": {"num_regions": 1, "block_size": 8},
+          "rivalexit": {"num_regions": 32, "block_size": 8},
+          "joint_exit": {"num_regions": 1, "block_size": 8}
+        },
+        "random_forest": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 32},
+          "shared_bound": {"num_regions": 1, "block_size": 4},
+          "rivalexit": {"num_regions": 8, "block_size": 4}
+        }
+      },
+      "Edge_IIoTset": {
+        "lightgbm": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 8},
+          "shared_bound": {"num_regions": 1, "block_size": 16},
+          "rivalexit": {"num_regions": 32, "block_size": 8},
+          "joint_exit": {"num_regions": 1, "block_size": 8}
+        },
+        "xgboost": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 32},
+          "shared_bound": {"num_regions": 1, "block_size": 32},
+          "rivalexit": {"num_regions": 8, "block_size": 32},
+          "joint_exit": {"num_regions": 1, "block_size": 32}
+        },
+        "small_lightgbm": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 16},
+          "shared_bound": {"num_regions": 1, "block_size": 32},
+          "rivalexit": {"num_regions": 8, "block_size": 32},
+          "joint_exit": {"num_regions": 1, "block_size": 64}
+        },
+        "small_xgboost": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 32},
+          "shared_bound": {"num_regions": 1, "block_size": 32},
+          "rivalexit": {"num_regions": 1, "block_size": 32},
+          "joint_exit": {"num_regions": 1, "block_size": 32}
+        },
+        "random_forest": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 4},
+          "shared_bound": {"num_regions": 1, "block_size": 8},
+          "rivalexit": {"num_regions": 1, "block_size": 1}
+        }
+      },
+      "CICIoT2023": {
+        "lightgbm": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 8},
+          "shared_bound": {"num_regions": 1, "block_size": 8},
+          "rivalexit": {"num_regions": 16, "block_size": 32},
+          "joint_exit": {"num_regions": 1, "block_size": 8}
+        },
+        "xgboost": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 8},
+          "shared_bound": {"num_regions": 1, "block_size": 8},
+          "rivalexit": {"num_regions": 16, "block_size": 8},
+          "joint_exit": {"num_regions": 1, "block_size": 8}
+        },
+        "small_lightgbm": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 32},
+          "shared_bound": {"num_regions": 1, "block_size": 8},
+          "rivalexit": {"num_regions": 32, "block_size": 16},
+          "joint_exit": {"num_regions": 1, "block_size": 32}
+        },
+        "small_xgboost": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 16},
+          "shared_bound": {"num_regions": 1, "block_size": 32},
+          "rivalexit": {"num_regions": 32, "block_size": 8},
+          "joint_exit": {"num_regions": 1, "block_size": 16}
+        },
+        "random_forest": {
+          "class_wise_bounds": {"num_regions": 1, "block_size": 8},
+          "shared_bound": {"num_regions": 1, "block_size": 1},
+          "rivalexit": {"num_regions": 16, "block_size": 1}
+        }
+      }
+    }
+  }
+}

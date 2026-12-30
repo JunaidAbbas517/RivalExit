@@ -1,0 +1,6 @@
+# Only for the comparison with tl2cgen and lleaves
+-r requirements.txt
+treelite==4.3.0
+tl2cgen==1.0.0
+lleaves==1.3.0
+llvmlite==0.42.0
