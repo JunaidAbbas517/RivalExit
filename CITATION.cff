@@ -10,7 +10,7 @@ authors:
     given-names: Junaid
 preferred-citation:
   type: article
-  title: "Which class can still win? Provably exact early exit of tree ensembles for Industrial IoT intrusion detection"
+  title: "RivalExit: Provably Exact Early Exit for Tree Ensembles via Adaptive Class Scheduling and Region-Conditioned Bounds"
   authors:
     - family-names: Hussain
       given-names: Syed Ijlal
